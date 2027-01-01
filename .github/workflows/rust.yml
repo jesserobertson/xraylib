@@ -1,0 +1,25 @@
+name: Rust
+
+on:
+  push:
+    branches:
+      - master
+    paths: ['rust/**', 'data/**', '.github/workflows/rust.yml']
+  pull_request:
+    paths: ['rust/**', 'data/**', '.github/workflows/rust.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+    - uses: actions/checkout@v7
+    - run: cargo fmt --check
+    - run: cargo clippy --all-targets -- -D warnings
+    - run: cargo test

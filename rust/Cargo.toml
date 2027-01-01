@@ -1,0 +1,21 @@
+[package]
+name = "xraylib-native"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "X-ray interaction data and cross sections: a native Rust port of xraylib, with no C library"
+license = "BSD-3-Clause"
+repository = "https://github.com/jesserobertson/xraylib"
+readme = "README.md"
+build = "build.rs"
+# The build script reads ../data, which a crates.io package would not contain.
+publish = false
+
+[lib]
+name = "xraylib"
+
+[dependencies]
+
+# Parsing 27 MB of text is slow in an unoptimised build script.
+[profile.dev.build-override]
+opt-level = 2
